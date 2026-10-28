@@ -1,0 +1,17 @@
+;;
+;; pOMFF_protein
+;;
+
+; Include forcefield parameters
+#include "pOMFF.itp"
+#include "PW.itp"
+#include "protein_for_rdf.itp"
+
+[ system ]
+; Name
+LL+PW
+
+[ molecules ]
+; Compound	#mols
+Protein_A   	       8
+PW  	         464

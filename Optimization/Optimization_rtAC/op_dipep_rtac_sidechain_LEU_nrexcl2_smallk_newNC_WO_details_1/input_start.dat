@@ -1,0 +1,92 @@
+#!/bin/bash
+
+#请在"="号后依次输入BAIM的名称、式量
+ab0=sidechain_LEU_nrexcl2_smallk_newNC_WO_details_1,****
+
+sequence_dipep='L L'
+
+#需要扫描的ep的分布(该位置为ep乘以的因子，同时对SC-NC/CO乘以该因子)
+
+# 已调整，目前扫SC-BB，需要扫SC-WO修改0_simulation.sh中参数的顺序
+ep_scaled_start=0.900
+ep_scaled_bin=0.020
+ep_scaled_end=1.100
+
+# SC-WO的参数
+ep_fixed=0.675
+
+
+num=$(echo "scale=0;($ep_scaled_end-$ep_scaled_start)/(${ep_scaled_bin})+1" | bc)
+
+#有多少个参数需要测试
+nn=11
+
+
+if [ $num != $nn ];then
+echo 'num is not equal to nn, please check!'
+exit
+fi
+
+
+#\\\选择调用多个脚本请务必确认节点数足够///
+#=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+nam=${ab0%%,*};ab1=${ab0#*,};mm1=${ab1%%,*};
+
+
+
+rm -r op_dipep_rtac_$nam; cp -r op_dipep_rtac op_dipep_rtac_$nam; cd op_dipep_rtac_$nam/start
+#现在在公共的start文件夹里
+
+cd ..
+#返回到.sh的目录下
+
+
+n=0
+for i in $( seq $ep_scaled_start $ep_scaled_bin $ep_scaled_end )
+	do
+		n=$((n+1))
+		cp ./0_simulation.sh ./simulation_${n}.sh
+		sed -i "s/temp_scaled/$i/g" ./simulation_$n.sh
+		sed -i "s/temp_fixed/$ep_fixed/g" ./simulation_$n.sh
+		sed -i "s/tt/$n/g" ./simulation_$n.sh
+		sed -i "s/sequence_dipep/$sequence_dipep/g" ./simulation_$n.sh
+	done
+
+echo 'scale_factor   a[1-n]   average' >> ./rtAC_score_result_collection.dat
+
+
+#注意数目与n一致
+xdpd_n_10_fix ./simulation_1.sh dipep_1 8 12
+sleep 7s
+xdpd_n_10_fix ./simulation_2.sh dipep_2 8 12
+sleep 7s
+xdpd_n_10_fix ./simulation_3.sh dipep_3 8 20
+sleep 7s
+xdpd_n_10_fix ./simulation_4.sh dipep_4 8 20
+sleep 7s
+xdpd_n_10_fix ./simulation_5.sh dipep_5 8 24
+sleep 7s
+xdpd_n_10_fix ./simulation_6.sh dipep_6 8 24
+sleep 7s
+xdpd_n_10_fix ./simulation_7.sh dipep_7 8 25
+sleep 7s
+xdpd_n_10_fix ./simulation_8.sh dipep_8 8 25
+sleep 7s
+xdpd_n_10_fix ./simulation_9.sh dipep_9 8 28
+sleep 7s
+xdpd_n_10_fix ./simulation_10.sh dipep_10 8 28
+sleep 7s
+xdpd_n_10_fix ./simulation_11.sh dipep_11 8 31
+#sleep 7s
+#xdpd_n_10_fix ./simulation_12.sh $nam\12 4 22
+#sleep 7s
+#xdpd_n_10_fix ./simulation_13.sh $nam\13 4 22
+#sleep 7s
+#xdpd_n_10_fix ./simulation_14.sh $nam\14 4 24
+#sleep 7s
+#xdpd_n_10_fix ./simulation_15.sh $nam\15 4 24
+
+
+
+cp -r ../op_dipep_rtac.sh ./input_start.dat; cd ../
+#=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=

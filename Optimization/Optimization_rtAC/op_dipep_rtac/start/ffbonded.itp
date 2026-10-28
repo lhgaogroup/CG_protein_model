@@ -1,0 +1,80 @@
+[ bondtypes ]
+; i	j	func	b0	Kb
+
+;############ BB-BB ############
+    COC    NC1    1  0.262   5000
+    COC    NC2    1  0.340   2500
+    COC   NC1P    1  0.262   5000
+
+    NC1    CO1    1  0.250   5000
+    NC1    CO2    1  0.250   5000
+    NC1   CO1P    1  0.250   5000
+    NC2    CO1    1  0.278   5000
+    NC2    CO2    1  0.278   5000
+    NC2   CO1P    1  0.278   5000
+   NC1P    CO1    1  0.240   5000
+   NC1P    CO2    1  0.240   5000
+   NC1P   CO1P    1  0.240   5000
+
+
+;############ BB-SC (for 1 bead SC) ############
+;    NC1   C2NO    1  0.290   5000 ; ASN_BS
+
+
+
+[ angletypes ]
+; i	j	k	func	th0	Kth
+
+;############ BB-BB-BB ############
+    COC    NC1    CO1    2     99    150
+    COC    NC1    CO2    2     99    150
+    COC    NC1   CO1P    2     99    150
+    COC    NC2    CO1    2     90    140
+    COC    NC2    CO2    2     90    140
+    COC    NC2   CO1P    2     90    140
+    COC   NC1P    CO1    2     99    150
+    COC   NC1P    CO2    2     99    150
+    COC   NC1P   CO1P    2     99    150
+
+    NC1    CO1    NC1    2    112     160
+    NC1    CO2    NC2    2    112     160
+    NC1   CO1P   NC1P    2    121     250
+    NC2    CO1    NC1    2    111     160
+    NC2    CO2    NC2    2    111     160
+    NC2   CO1P   NC1P    2    116     250
+   NC1P    CO1    NC1    2    112     160
+   NC1P    CO2    NC2    2    116     250
+   NC1P   CO1P   NC1P    2    121     250
+
+    CO1    NC1    CO1    2     90     150
+    CO1    NC1    CO2    2     90     150
+    CO1    NC1   CO1P    2     90     150
+    CO2    NC2    CO1    2     86     135
+    CO2    NC2    CO2    2     86     135
+    CO2    NC2   CO1P    2     86     135
+   CO1P   NC1P    CO1    2     90     150
+   CO1P   NC1P    CO2    2     90     150
+   CO1P   NC1P   CO1P    2     90     150
+
+
+;############ BB-BB-SC (for 1 bead SC) ############
+;    CO1    NC1   C2NO    2    180     13.0 ; ASN_BBS
+
+
+
+
+;[ dihedraltypes ]
+; i	j	k	l	func	phi0	Kphi	mult
+;############sidechain############
+
+;    C3P   NC1P   CO1P   NC1P    3  0.001 0.002 0.003 0.004 0.005 0.006 ; Pro-SBBB
+
+
+;[ pairtypes ]
+; i	j	func	sigma1-4	epsilon1-4
+
+;COC    NC2   1    0.5    0.5
+
+
+
+

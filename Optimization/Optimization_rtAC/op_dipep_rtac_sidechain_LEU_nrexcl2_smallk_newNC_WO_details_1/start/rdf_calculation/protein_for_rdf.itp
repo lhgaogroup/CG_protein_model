@@ -1,0 +1,69 @@
+[ moleculetype ]
+; molname  nrexcl
+  Protein_A     6
+
+[ atoms ]
+;    nr   type  resnr  resid   atom   cgnr  charge     mass
+      1    COC      1     AC    COC      1   0.000   43.045
+      2    NC1      2    LEU    NC1      2   0.000   28.034
+      3    C4L      2    LEU    C4L      3   0.000   57.115
+      4    CO1      3    LEU    CO1      4   0.000   28.010
+      5    NC1      3    LEU    NC1      5   0.000   28.034
+      6    C4L      3    LEU    C4L      6   0.000   57.115
+      7    CO1      4    COT    CO1      7   0.000   28.010
+      8    NC1      5    NHM    NC1      8   0.000   30.050 ;  total charge:  0
+
+[ bonds ]
+;     i      j  funct     L0     kb    for BB!!!
+      1      2      1
+      2      4      1
+      4      5      1
+      5      7      1
+      7      8      1
+
+[ bonds ]
+;     i      j  funct     L0     kb    for SC!!!
+      2      3      1  0.332   5000 ;     1_LEU
+      5      6      1  0.332   5000 ;     2_LEU
+
+[ angles ]
+;     i      j      k  funct    th0     ka    for BB!!!
+      1      2      4      2
+      2      4      5      2
+      4      5      7      2
+      5      7      8      2
+
+[ angles ]
+;     i      j      k  funct    th0     ka    for SC!!!
+      1      2      3      2  133.0   51.0
+      3      2      4      2  104.0   70.0 ;     1_LEU
+      4      5      6      2  133.0   51.0
+      6      5      7      2  104.0   70.0 ;     2_LEU
+
+[ dihedrals ]
+;funct=1    phi     kphi     n
+;funct=3    c0~c5
+;funct=9    phi_1   kphi_1   n_1
+;           phi_2   kphi_2   n_2
+;     i      j      k      l  funct    for BB!!!
+      1      2      4      5      9      317.0   2.1  1 ; Type 9
+      1      2      4      5      9       31.0  12.0  2 ; COC-NC2-CO2-NC2
+      2      4      5      7      1      289.0  20.0  1 ; NC2-CO2-NC2-CO1
+      4      5      7      8      9      270.0   2.3  1 ; Type 9
+      4      5      7      8      9       21.0   8.0  2 ; CO2-NC2-CO1-NC1
+
+[ dihedrals ]
+;     i      j      k      l  funct    for SC!!!
+      3      2      4      5      1       40.0   0.9  1 ;     1_LEU
+      2      4      5      6      1       46.0   2.7  1
+      6      5      7      8      1       40.0   0.9  1 ;     2_LEU
+
+[ exclusions ]
+;only for 1-4 BB-BB interactions
+;     i      j      k      
+      1      5
+      2      7
+      4      8
+      5      1
+      7      2
+      8      4
