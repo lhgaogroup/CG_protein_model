@@ -1,0 +1,6 @@
+ #include "./MCGMD.itp"
+ [ system ]
+ TBs box system
+ 
+ [ molecules ]
+ TBs 400

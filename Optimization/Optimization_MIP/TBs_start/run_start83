@@ -1,0 +1,23 @@
+#!/bin/bash
+
+ab0=ttt1
+nam=${ab0%%,*}
+num=1
+tim=0
+while [ 1 ]
+do
+    if [ -e ./TBs_$nam-$num ]; then
+        tim=0
+        cd TBs_$nam-$num; chmod +x ./*
+        num=$[num+1]; ./run_8-3.sh; cd ../
+    else
+        sleep 1m
+        tim=$[tim+1]
+        if [ $tim -lt 300 ]; then
+            echo "NO.$num: run_8-3.sh wait $tim minutes" >> ./wait_information.dat
+        else
+            exit
+        fi
+    fi
+done
+#----------------------------------------------------------------------------------------------------------------------------------

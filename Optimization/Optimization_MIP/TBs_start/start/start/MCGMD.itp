@@ -1,0 +1,32 @@
+[ defaults ]
+1 1
+
+
+[ atomtypes ]
+;name mass charge ptype C   A
+TB1   mmm1  0.000    A  0.0 0.0
+TB2   mmm2  0.000    A  0.0 0.0
+
+
+[ nonbond_params ]
+;i   j  func C A
+TB1 TB1   1  0.5 0.5
+TB1 TB2   1  0.5 0.5
+TB2 TB2   1  0.5 0.5
+
+
+
+;nrexcl = 1 or 2?
+
+[ moleculetype ]
+; molname  nrexcl
+  TBs     1
+
+[ atoms ]
+; i type resnr residue atom cgnr charge
+  1 TB1    1     TBs   TB1   1    0.0
+  2 TB2    1     TBs   TB2   2    0.0
+
+[ bonds ]
+; i  j  funct  rb0    kb
+  1  2  1      rrrr   kbkb

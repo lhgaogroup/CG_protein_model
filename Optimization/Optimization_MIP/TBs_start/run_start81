@@ -1,0 +1,58 @@
+#!/bin/bash
+#该脚本结合TBs_start文件(含其全部内容)，运用AT-LMIP方法优化BAIM-Cn间的成键参数L0、ε、R0
+
+#请在"="号后依次输入BAIM的名称、式量，参数ε、R0、α、β(参数保留至小数点后3位，用英文字符","隔开，下同)
+ab0=ttt1
+
+#请在"="号后依次输入BAIM与Cn之间的参数L0、kb、ε(/2.477)、R0、α、β及其组合分子的密度、焓、表面张力（一共9个参数）
+ac0=ttt2
+
+#请在"="号后依次输入待优参数ε、R0、α、β的间隔因子，LMIP的参考列及缩放倍数
+ad0=ttt3
+
+#请在"="号后依次输入拟合性质密度、焓、表面张力的误差始限及其松动倍数
+ae0=ttt4
+
+
+#\\\选择调用多个脚本请务必确认节点数足够///
+#=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+nam=${ab0%%,*};ab1=${ab0#*,};mm1=${ab1%%,*};ab2=${ab1#*,};tep=${ab2%%,*};ab3=${ab2#*,};tR0=${ab3%%,*};ab4=${ab3#*,}
+tal=${ab4%%,*};tbe=${ab4#*,};
+
+tL0=${ac0%%,*};ac1=${ac0#*,};tkb=${ac1%%,*};ac2=${ac1#*,};ep2=${ac2%%,*};ac3=${ac2#*,};R02=${ac3%%,*};ac4=${ac3#*,}
+al2=${ac4%%,*};ac5=${ac4#*,};be2=${ac5%%,*};ac6=${ac5#*,};den=${ac6%%,*};ac7=${ac6#*,};han=${ac7%%,*};ten=${ac7#*,}
+
+fep=${ad0%%,*};ad1=${ad0#*,};fR0=${ad1%%,*};ad2=${ad1#*,};fal=${ad2%%,*};ad3=${ad2#*,};fbe=${ad3%%,*};ad4=${ad3#*,}
+row=${ad4%%,*};flp=${ad4#*,}
+
+ldn=${ae0%%,*};ae1=${ae0#*,};lhn=${ae1%%,*};ae2=${ae1#*,};ltn=${ae2%%,*};ae3=${ae2#*,};fdn=${ae3%%,*};ae4=${ae3#*,}
+fhn=${ae4%%,*};ftn=${ae4#*,}
+
+
+echo "Number epsilon R0 alpha beta den_sim den_exp den_err han_sim han_exp han_err ten_sim ten_exp ten_err" > ./ag_$nam-naCn.dat
+echo $tep $tR0 $tal $tbe $ldn $lhn $ltn > ./input_$nam-naCn.dat
+for num in $(seq 1 1 20)
+do
+    if [ -s input_$nam-naCn.dat ]; then
+        rm -r TBs_$nam-$num;cp -r start TBs_$nam-$num;cd TBs_$nam-$num
+        cp -r ../run_start81 run_start1_$num.dat
+        sed -i "s/numb/$num/g" ./run_8-?.sh
+        sed -i "s/gfep/$fep/g" ./run_8-?.sh
+        sed -i "s/gfR0/$fR0/g" ./run_8-?.sh
+        sed -i "s/gfal/$fal/g" ./run_8-?.sh
+        sed -i "s/gfbe/$fbe/g" ./run_8-?.sh
+		
+		sed -i "s/sl_d/$ldn/g" ./run_8-1.sh
+        sed -i "s/sl_h/$lhn/g" ./run_8-1.sh
+        sed -i "s/sl_t/$ltn/g" ./run_8-1.sh
+        sed -i "s/ROWX/$row/g" ./run_8-1.sh
+        sed -i "s/F_LP/$flp/g" ./run_8-1.sh
+        sed -i "s/F_DN/$fdn/g" ./run_8-1.sh
+        sed -i "s/F_HN/$fhn/g" ./run_8-1.sh
+        sed -i "s/F_TN/$ftn/g" ./run_8-1.sh
+        chmod +x ./*; ./run_8-1.sh; cd ../
+    else
+        exit
+    fi
+done
+#----------------------------------------------------------------------------------------------------------------------------------
